@@ -1,0 +1,1623 @@
+/* =========================================
+   1. POLICES ET STYLE GÉNÉRAL
+   ========================================= */
+
+/* Importation des deux polices utilisées dans le portfolio */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap');
+
+/* Réinitialisation des marges et des espacements */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Défilement fluide entre les sections */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Style général de toute la page */
+body {
+    font-family: 'DM Sans', sans-serif;
+    color: #50312f;
+    background: linear-gradient(
+        120deg,
+        #efd3c9 0%,
+        #f7e1d6 52%,
+        #e2c2d3 100%
+    );
+    overflow-x: hidden;
+}
+
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* =========================================
+   2. HEADER ET NAVIGATION
+   ========================================= */
+
+/* Barre de navigation en haut du portfolio */
+header {
+    width: 100%;
+    min-height: 95px;
+    padding: 20px 7%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    position: relative;
+    z-index: 10;
+
+    background: transparent;
+}
+
+/* Logo LA */
+header span {
+    font-family: 'Playfair Display', serif;
+    font-size: 43px;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -5px;
+    color: #75453f;
+}
+
+/* Reflet décoratif derrière le logo */
+header::before {
+    content: "";
+    position: absolute;
+    top: -90px;
+    left: -100px;
+
+    width: 300px;
+    height: 180px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(255, 245, 230, 0.8),
+        rgba(190, 135, 180, 0.25)
+    );
+
+    border-radius: 50%;
+    filter: blur(35px);
+    pointer-events: none;
+}
+
+/* Liste des liens du menu */
+nav ul {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    list-style: none;
+}
+
+/* Style des liens */
+nav a {
+    display: inline-block;
+    padding: 11px 18px;
+
+    text-decoration: none;
+    color: #50312f;
+    font-size: 14px;
+    font-weight: 500;
+
+    border-radius: 30px;
+    transition: 0.3s ease;
+}
+
+/* Mise en valeur du lien Accueil */
+nav li:first-child a {
+    color: white;
+
+    background: linear-gradient(
+        135deg,
+        #a36d69,
+        #75453f
+    );
+
+    box-shadow: 0 5px 15px rgba(117, 69, 63, 0.2);
+}
+
+nav a:hover {
+    background: rgba(117, 69, 63, 0.15);
+}
+
+nav li:first-child a:hover {
+    background: #75453f;
+}
+
+/* Bouton du mode sombre (apparence uniquement pour l'instant) */
+header button {
+    width: 45px;
+    height: 45px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #75453f;
+    color: #fff2e8;
+
+    font-size: 24px;
+    cursor: pointer;
+
+    box-shadow: 0 5px 18px rgba(117, 69, 63, 0.2);
+    transition: transform 0.3s ease;
+}
+
+header button:hover {
+    transform: rotate(-20deg);
+}
+
+/* Positionnement du logo */
+header > span {
+    position: relative;
+    display: inline-block;
+}
+
+/* Petite étoile près du logo */
+header > span::after {
+    content: "✦";
+    position: absolute;
+
+    top: -3px;
+    right: -19px;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-style: normal;
+    letter-spacing: 0;
+
+    color: #a65c83;
+}
+
+/* Courbe sous le logo */
+header > span::before {
+    content: "";
+    position: absolute;
+
+    width: 65px;
+    height: 25px;
+
+    left: -12px;
+    bottom: -10px;
+
+    border-bottom: 1.5px solid #a65c83;
+    border-radius: 50%;
+
+    transform: rotate(-20deg);
+}
+
+/* =========================================
+   3. SECTION ACCUEIL
+   ========================================= */
+
+/* Mise en page en deux colonnes :
+   texte à gauche et ordinateur 3D à droite */
+#accueil {
+    position: relative;
+    isolation: isolate;
+
+    min-height: calc(100svh - 95px);
+    padding: 45px 8% 105px;
+
+    display: grid;
+    grid-template-columns: 48% 52%;
+    align-items: center;
+
+    overflow: hidden;
+    background: transparent;
+}
+
+/* =========================================
+   4. VAGUES DÉCORATIVES
+   ========================================= */
+
+/* Première vague en bas de l'accueil */
+#accueil::after {
+    content: "";
+    position: absolute;
+
+    bottom: -145px;
+    left: -10%;
+
+    width: 120%;
+    height: 210px;
+
+    background: linear-gradient(
+        110deg,
+        rgba(255, 243, 225, 0.8),
+        rgba(238, 197, 192, 0.6),
+        rgba(188, 137, 180, 0.5)
+    );
+
+    border-radius: 55% 65% 0 0;
+    transform: rotate(-3deg);
+
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Deuxième vague */
+#accueil::before {
+    content: "";
+    position: absolute;
+
+    bottom: -170px;
+    right: -15%;
+
+    width: 95%;
+    height: 215px;
+
+    background: linear-gradient(
+        110deg,
+        rgba(255, 242, 223, 0.35),
+        rgba(178, 123, 171, 0.5)
+    );
+
+    border-radius: 65% 45% 0 0;
+    transform: rotate(4deg);
+
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* =========================================
+   5. TEXTE À GAUCHE
+   ========================================= */
+
+/* Conteneur principal du texte */
+#accueil > div:first-child {
+    width: 100%;
+    max-width: 560px;
+
+    position: relative;
+    z-index: 3;
+
+    animation: apparition 1s ease-out both;
+}
+
+/* Grand titre LENNY ALEZRA */
+#accueil h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(65px, 7vw, 105px);
+    font-weight: 400;
+
+    color: #61372f;
+    line-height: 1.05;
+    letter-spacing: -4px;
+
+    margin-bottom: 32px;
+    position: relative;
+}
+
+/* Nom ALEZRA en italique */
+#accueil h1 em {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -4px;
+}
+
+/* Étoile rose près du prénom */
+#accueil h1 .etoile {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 30px;
+    color: #a65c83;
+
+    display: inline-block;
+    vertical-align: top;
+
+    margin-top: 15px;
+    margin-left: 5px;
+
+    animation: scintillement 3s ease-in-out infinite;
+}
+
+/* Animation de l'étoile */
+@keyframes scintillement {
+    0%, 100% {
+        opacity: 0.7;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+/* Petit sous-titre Étudiante en informatique */
+#accueil p:first-of-type {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+
+    width: fit-content;
+
+    font-size: 15px;
+    font-weight: 700;
+    color: #3f2928;
+
+    background: rgba(255, 235, 224, 0.55);
+    border: 1px solid rgba(150, 91, 85, 0.35);
+
+    padding: 12px 19px;
+    border-radius: 30px;
+
+    margin-bottom: 27px;
+}
+
+/* Petit symbole de code avant le sous-titre */
+#accueil p:first-of-type::before {
+    content: "</>";
+    font-family: monospace;
+    font-size: 12px;
+    font-weight: 700;
+
+    color: #fff4ed;
+    background: #a66e88;
+
+    padding: 5px 7px;
+    border-radius: 20px;
+}
+
+/* Description sous le sous-titre */
+#accueil p:nth-of-type(2) {
+    font-size: 17px;
+    font-style: italic;
+    line-height: 1.7;
+
+    max-width: 450px;
+    padding-left: 20px;
+
+    border-left: 3px solid #b67eae;
+    margin-bottom: 28px;
+}
+
+/* =========================================
+   6. BOUTONS PRINCIPAUX
+   ========================================= */
+
+/* Conteneur des deux boutons */
+#accueil > div:first-child > div:first-of-type {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 15px;
+    margin-top: 28px;
+}
+
+/* Style commun des boutons */
+#accueil > div:first-child > div:first-of-type a {
+    display: inline-block;
+    padding: 15px 24px;
+
+    border-radius: 30px;
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: 0.3s ease;
+}
+
+/* Bouton Découvrir mes projets */
+#accueil > div:first-child > div:first-of-type a:first-child {
+    color: white;
+
+    background: linear-gradient(
+        135deg,
+        #a66f72,
+        #75453f
+    );
+
+    box-shadow: 0 8px 22px rgba(117, 69, 63, 0.22);
+}
+
+#accueil > div:first-child > div:first-of-type a:first-child::after {
+    content: " ↗";
+    margin-left: 5px;
+}
+
+/* Bouton À propos de moi */
+#accueil > div:first-child > div:first-of-type a:last-child {
+    color: #61372f;
+
+    background: rgba(255, 244, 236, 0.35);
+    border: 1px solid #956760;
+}
+
+/* Animation au survol des boutons */
+#accueil > div:first-child > div:first-of-type a:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(117, 69, 63, 0.2);
+}
+
+/* =========================================
+   7. RÉSEAUX SOCIAUX
+   ========================================= */
+
+/* Conteneur des icônes */
+#accueil > div:first-child > div:nth-of-type(2) {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+
+    margin-top: 45px;
+}
+
+/* Liens vers les réseaux */
+#accueil > div:first-child > div:nth-of-type(2) a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    text-decoration: none;
+    color: #75453f;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    transition: 0.3s ease;
+}
+
+/* Taille des icônes */
+#accueil > div:first-child > div:nth-of-type(2) a i {
+    font-size: 23px;
+}
+
+/* Animation des icônes */
+#accueil > div:first-child > div:nth-of-type(2) a:hover {
+    color: #a65c83;
+    transform: translateY(-4px);
+}
+
+/* =========================================
+   8. ORDINATEUR 3D À DROITE
+   ========================================= */
+
+/* Conteneur de l'image */
+#accueil > div:nth-child(2) {
+    position: relative;
+
+    width: 100%;
+    height: auto;
+    min-height: 450px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: transparent;
+    z-index: 2;
+}
+
+/* Cercle décoratif derrière l'ordinateur */
+#accueil > div:nth-child(2)::before {
+    content: "";
+    position: absolute;
+
+    width: 85%;
+    aspect-ratio: 1;
+
+    left: 8%;
+    top: 50%;
+    transform: translateY(-50%);
+
+    border: 1px solid rgba(255, 246, 225, 0.55);
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 25px rgba(255, 239, 205, 0.25),
+        inset 0 0 20px rgba(255, 239, 205, 0.15);
+
+    pointer-events: none;
+}
+
+/* Image de l'ordinateur */
+#accueil > div:nth-child(2) img {
+    display: block;
+
+    width: 115%;
+    max-width: none;
+    height: auto;
+    max-height: 580px;
+
+    object-fit: contain;
+
+    position: relative;
+    z-index: 2;
+
+    transform: translateY(-20px);
+
+    filter: drop-shadow(
+        0 20px 30px rgba(90, 49, 55, 0.12)
+    );
+
+    animation: flottement 5s ease-in-out infinite;
+}
+
+/* Animation de flottement du PC */
+@keyframes flottement {
+    0%, 100% {
+        transform: translateY(-20px);
+    }
+
+    50% {
+        transform: translateY(-32px);
+    }
+}
+
+/* =========================================
+   9. DÉCORATIONS À GAUCHE
+   ========================================= */
+
+/* Sphère lilas supprimée */
+#accueil > div:first-child::before {
+    display: none;
+}
+
+/* Reflet de la sphère supprimé */
+#accueil > div:first-child::after {
+    display: none;
+}
+
+/* Courbe lilas près du titre */
+#accueil h1::before {
+    content: "";
+    position: absolute;
+
+    width: 120px;
+    height: 65px;
+
+    left: -70px;
+    top: 115px;
+
+    border-top: 2px solid #b67eae;
+    border-radius: 50%;
+
+    transform: rotate(-25deg);
+    pointer-events: none;
+}
+
+/* =========================================
+   10. INDICATION DE DÉFILEMENT
+   ========================================= */
+
+/* Lien pour descendre vers À propos */
+#accueil > a {
+    position: absolute;
+
+    bottom: 24px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    color: #75453f;
+    text-decoration: none;
+
+    font-size: 12px;
+    text-align: center;
+    line-height: 1.5;
+
+    z-index: 4;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Petite souris décorative */
+#accueil > a::before {
+    content: "";
+
+    display: block;
+    width: 20px;
+    height: 30px;
+
+    border: 1.5px solid #75453f;
+    border-radius: 12px;
+
+    background: radial-gradient(
+        circle at 50% 30%,
+        #75453f 2px,
+        transparent 3px
+    );
+}
+
+#accueil > a:hover {
+    color: #a65c83;
+}
+
+/* =========================================
+   11. ANIMATION D'APPARITION
+   ========================================= */
+
+/* Le texte apparaît progressivement */
+@keyframes apparition {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   12. SECTION À PROPOS
+   ========================================= */
+
+/* Fond et espacement de la section */
+
+#apropos {
+    position: relative;
+    min-height: 100vh;
+    padding: 100px 8% 90px;
+    overflow: hidden;
+
+    /* Même dégradé que le fond de l'accueil */
+    background: linear-gradient(
+        120deg,
+        #efd3c9 0%,
+        #f7e1d6 52%,
+        #e2c2d3 100%
+    );
+
+    color: #68433c;
+    font-family: "DM Sans", sans-serif;
+}
+
+/* =========================================
+   13. INTRODUCTION À PROPOS
+   ========================================= */
+
+/* Titre et sous-titre centrés */
+.apropos-intro {
+    text-align: center;
+    max-width: 850px;
+    margin: 0 auto 45px;
+}
+
+/* Petit texte 01 / À PROPOS */
+.apropos-intro > span {
+    display: inline-block;
+    margin-bottom: 15px;
+    color: #a16d89;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+/* Grand titre de la section */
+.apropos-intro h2 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(36px, 4vw, 58px);
+    font-weight: 400;
+    line-height: 1.2;
+    color: #684039;
+    margin: 0 0 20px;
+}
+
+/* Sous-titre */
+.apropos-intro p {
+    font-size: 16px;
+    color: #8d6663;
+    line-height: 1.8;
+}
+
+/* =========================================
+   14. CARTES PRINCIPALES
+   ========================================= */
+
+/* Deux cartes côte à côte */
+.apropos-cartes {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 25px;
+
+    max-width: 1150px;
+    margin: 0 auto 25px;
+}
+
+/* Style commun des trois cartes */
+.carte-presentation,
+.carte-objectif,
+.carte-parcours {
+    background: rgba(255, 250, 246, 0.65);
+
+    border: 1px solid rgba(190, 139, 147, 0.25);
+    border-radius: 28px;
+
+    box-shadow: 0 15px 40px rgba(120, 70, 90, 0.07);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* Animation au survol des cartes */
+.carte-presentation:hover,
+.carte-objectif:hover,
+.carte-parcours:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 45px rgba(120, 70, 90, 0.13);
+}
+
+/* =========================================
+   15. CARTE QUI SUIS-JE
+   ========================================= */
+
+/* Photo à gauche, texte à droite */
+.carte-presentation {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 30px;
+}
+
+/* Photo personnelle */
+.carte-presentation img {
+    width: 155px;
+    height: 190px;
+    object-fit: cover;
+    object-position: center;
+    flex-shrink: 0;
+
+    border-radius: 22px;
+    border: 4px solid #fff3eb;
+
+    box-shadow: 0 10px 25px rgba(115, 66, 92, 0.15);
+}
+
+.carte-presentation > div {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Titres des cartes */
+.carte-presentation h3,
+.carte-objectif h3,
+.carte-parcours h3 {
+    font-family: "Playfair Display", serif;
+    font-size: 27px;
+    font-weight: 500;
+    color: #71473f;
+
+    margin: 0 0 18px;
+}
+
+/* Icônes des cartes */
+.carte-presentation h3 i,
+.carte-objectif h3 i,
+.carte-parcours h3 i {
+    font-family: bootstrap-icons !important;
+    font-size: 23px;
+    color: #a9769b;
+    margin-right: 10px;
+}
+
+/* Paragraphes des cartes */
+.carte-presentation p,
+.carte-objectif p {
+    font-size: 14px;
+    line-height: 1.9;
+    color: #785751;
+    margin: 0;
+}
+
+/* Mots importants */
+.carte-presentation strong,
+.carte-objectif strong {
+    color: #a26891;
+    font-weight: 700;
+}
+
+/* =========================================
+   16. CARTE MON OBJECTIF
+   ========================================= */
+
+.carte-objectif {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 35px;
+}
+
+.carte-objectif h3 {
+    margin-bottom: 22px;
+}
+
+/* =========================================
+   17. CARTE MON PARCOURS
+   ========================================= */
+
+.carte-parcours {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 30px 35px;
+}
+
+.carte-parcours h3 {
+    margin-bottom: 25px;
+}
+
+/* Les trois étapes sont alignées */
+.etapes-parcours {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+/* Style de chaque étape */
+.etapes-parcours > div {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 18px;
+
+    background: rgba(245, 220, 220, 0.45);
+    border-radius: 18px;
+}
+
+/* Numéros 01, 02 et 03 */
+.etapes-parcours span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 42px;
+    height: 42px;
+
+    border-radius: 50%;
+
+    background: #a77491;
+    color: white;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* Texte des étapes */
+.etapes-parcours p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #714e49;
+    margin: 0;
+}
+
+/* =========================================
+   18. BOUTON TÉLÉCHARGER CV
+   ========================================= */
+
+#apropos .btn-cv {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    width: fit-content;
+    margin: 35px auto 0;
+    padding: 16px 28px;
+
+    background: linear-gradient(
+        135deg,
+        #a36d77,
+        #80504a
+    );
+
+    color: #ffffff;
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    border-radius: 50px;
+
+    box-shadow: 0 10px 25px rgba(125, 74, 79, 0.18);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* Animation du bouton */
+#apropos .btn-cv:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(125, 74, 79, 0.25);
+}
+
+#apropos .btn-cv i {
+    font-size: 17px;
+}
+
+/* =========================================
+   19. RESPONSIVE TABLETTE
+   ========================================= */
+
+/* Adaptation de l'accueil sur tablette */
+@media (max-width: 1050px) {
+    header {
+        padding: 20px 5%;
+    }
+
+    nav ul {
+        gap: 3px;
+    }
+
+    nav a {
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    #accueil {
+        padding-left: 6%;
+        padding-right: 6%;
+        grid-template-columns: 52% 48%;
+    }
+
+    #accueil h1 {
+        font-size: 65px;
+    }
+
+    #accueil > div:nth-child(2) {
+        min-height: 350px;
+    }
+
+    #accueil > div:nth-child(2) img {
+        width: 110%;
+    }
+}
+
+/* Les cartes À propos passent sur une colonne */
+@media (max-width: 1000px) {
+    #apropos {
+        padding: 80px 6%;
+    }
+
+    .apropos-cartes {
+        grid-template-columns: 1fr;
+    }
+
+    .carte-presentation,
+    .carte-objectif {
+        padding: 30px;
+    }
+
+    .etapes-parcours {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================
+   20. RESPONSIVE MOBILE
+   ========================================= */
+
+/* Adaptation de l'accueil sur téléphone */
+@media (max-width: 700px) {
+    header {
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 15px;
+    }
+
+    header span {
+        font-size: 35px;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    nav ul {
+        justify-content: flex-start;
+        min-width: max-content;
+    }
+
+    nav a {
+        font-size: 12px;
+        padding: 9px 12px;
+    }
+
+    #accueil {
+        min-height: auto;
+        padding: 65px 7% 115px;
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    #accueil > div:first-child {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    #accueil h1 {
+        font-size: clamp(52px, 12vw, 75px);
+        letter-spacing: -2px;
+    }
+
+    #accueil h1 .etoile {
+        font-size: 20px;
+        margin-top: 8px;
+    }
+
+    #accueil p:first-of-type {
+        font-size: 12px;
+    }
+
+    #accueil p:nth-of-type(2) {
+        font-size: 15px;
+    }
+
+    #accueil > div:nth-child(2) {
+        width: 100%;
+        min-height: 0;
+    }
+
+    #accueil > div:nth-child(2) img {
+        width: 100%;
+        max-height: 400px;
+    }
+
+    /* Cache les décorations trop grandes sur mobile */
+    #accueil > div:first-child::before,
+    #accueil > div:first-child::after {
+        display: none;
+    }
+
+    #accueil > a {
+        bottom: 25px;
+    }
+}
+
+/* Adaptation de la section À propos sur téléphone */
+@media (max-width: 600px) {
+    #apropos {
+        min-height: auto;
+        padding: 65px 5%;
+    }
+
+    .apropos-intro {
+        margin-bottom: 30px;
+    }
+
+    .apropos-intro h2 {
+        font-size: 34px;
+    }
+
+    .apropos-intro p {
+        font-size: 14px;
+    }
+
+    .carte-presentation {
+        flex-direction: column;
+        text-align: center;
+        padding: 25px;
+    }
+
+    .carte-presentation img {
+        width: 140px;
+        height: 170px;
+    }
+
+    .carte-objectif,
+    .carte-parcours {
+        padding: 25px;
+    }
+
+    .carte-presentation h3,
+    .carte-objectif h3,
+    .carte-parcours h3 {
+        font-size: 24px;
+    }
+
+    .etapes-parcours {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    #apropos .btn-cv {
+        margin-top: 30px;
+    }
+}
+
+/* =========================================
+   21. ACCESSIBILITÉ
+   ========================================= */
+
+/* Réduit les animations si l'utilisateur
+   a activé cette préférence sur son appareil */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* =========================================
+   22. HEADER FIXE ET FOOTER
+   ========================================= */
+
+/*
+   HEADER
+
+   position: sticky permet au menu de rester
+   visible en haut lorsque l'utilisateur descend.
+
+   top: 0 indique qu'il reste collé en haut.
+*/
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    /* Fond assorti au portfolio */
+    background: rgba(247, 225, 214, 0.92);
+
+    /* Effet de transparence avec flou */
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    border-bottom: 1px solid rgba(117, 69, 63, 0.08);
+}
+
+/*
+   NAVIGATION
+
+   Évite que le menu cache les titres
+   lorsqu'on clique sur un lien.
+*/
+html {
+    scroll-padding-top: 100px;
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+
+/* Conteneur principal du pied de page */
+.footer {
+    padding: 55px 8% 25px;
+    text-align: center;
+
+    /* Même dégradé que l'accueil */
+    background: linear-gradient(
+        120deg,
+        #efd3c9 0%,
+        #f7e1d6 52%,
+        #e2c2d3 100%
+    );
+
+    border-top: 1px solid rgba(117, 69, 63, 0.15);
+    color: #75453f;
+}
+
+/* Logo LA dans le footer */
+.footer-logo {
+    font-family: "Playfair Display", serif;
+    font-size: 40px;
+    font-style: italic;
+    margin-bottom: 15px;
+}
+
+/* Petite étoile à côté du logo */
+.footer-logo span {
+    color: #a65c83;
+    font-size: 18px;
+}
+
+/* Texte de présentation */
+.footer > p {
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+/* Conteneur des liens sociaux */
+.footer-reseaux {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+/* Apparence des icônes */
+.footer-reseaux a {
+    display: inline-block;
+    color: #75453f;
+    font-size: 24px;
+
+    transition:
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+/* Animation au passage de la souris */
+.footer-reseaux a:hover {
+    color: #a65c83;
+    transform: translateY(-4px);
+}
+
+/* Copyright en bas */
+.footer .footer-copyright {
+    font-size: 12px;
+    opacity: 0.7;
+    margin-bottom: 0;
+}
+
+/* Adaptation sur téléphone */
+@media (max-width: 700px) {
+    header {
+        padding: 15px 5%;
+    }
+
+    html {
+        scroll-padding-top: 150px;
+    }
+
+    .footer {
+        padding: 40px 5% 25px;
+    }
+
+    .footer-logo {
+        font-size: 35px;
+    }
+}
+
+/* =========================================
+   23. ESPACEMENT DES SECTIONS
+   ========================================= */
+
+/*
+   Évite que le menu fixe cache les titres
+   lorsqu'on clique sur une section.
+*/
+#accueil,
+#apropos,
+#competences,
+#projets,
+#contacts {
+    scroll-margin-top: 100px;
+}
+
+/* =========================================
+   24. VAGUES DÉCORATIVES DES SECTIONS
+   ========================================= */
+
+/*
+   On ajoute les mêmes vagues que sur l'accueil
+   aux autres sections du portfolio.
+
+   ::before et ::after permettent de créer
+   des éléments décoratifs sans ajouter de HTML.
+*/
+
+/* Sections qui auront les vagues */
+#apropos,
+#competences,
+#projets,
+#contacts {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    /* Espace pour laisser apparaître les vagues */
+    padding-bottom: 160px;
+}
+
+/* Première vague */
+#apropos::after,
+#competences::after,
+#projets::after,
+#contacts::after {
+    content: "";
+    position: absolute;
+
+    bottom: -145px;
+    left: -10%;
+
+    width: 120%;
+    height: 210px;
+
+    background: linear-gradient(
+        110deg,
+        rgba(255, 243, 225, 0.8),
+        rgba(238, 197, 192, 0.6),
+        rgba(188, 137, 180, 0.5)
+    );
+
+    border-radius: 55% 65% 0 0;
+    transform: rotate(-3deg);
+
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Deuxième vague */
+#apropos::before,
+#competences::before,
+#projets::before,
+#contacts::before {
+    content: "";
+    position: absolute;
+
+    bottom: -170px;
+    right: -15%;
+
+    width: 95%;
+    height: 215px;
+
+    background: linear-gradient(
+        110deg,
+        rgba(255, 242, 223, 0.35),
+        rgba(178, 123, 171, 0.5)
+    );
+
+    border-radius: 65% 45% 0 0;
+    transform: rotate(4deg);
+
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Adaptation sur téléphone */
+@media (max-width: 700px) {
+    #apropos,
+    #competences,
+    #projets,
+    #contacts {
+        padding-bottom: 130px;
+    }
+}
+
+/* =========================================
+   25. BOUTON DÉFILER ENTRE LES SECTIONS
+   ========================================= */
+
+/* Positionnement du lien en bas de la section */
+.defiler-section {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+
+    color: #75453f;
+    text-decoration: none;
+    font-size: 12px;
+    text-align: center;
+
+    z-index: 5;
+}
+
+/* Petite souris décorative, comme sur l'accueil */
+.defiler-section::before {
+    content: "";
+    display: block;
+
+    width: 20px;
+    height: 30px;
+
+    border: 1.5px solid #75453f;
+    border-radius: 12px;
+
+    background: radial-gradient(
+        circle at 50% 30%,
+        #75453f 2px,
+        transparent 3px
+    );
+}
+
+/* Changement de couleur au survol */
+.defiler-section:hover {
+    color: #a65c83;
+}
+
+/* =========================================
+   SECTION 02 : COMPÉTENCES
+========================================= */
+#competences {
+  min-height: 100vh;
+  padding: 100px 8%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(135deg, #f7e1d6 0%, #efd3c9 50%, #e2c2d3 100%);
+}
+
+/* En-tête de la section */
+.competences-intro {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.competences-intro span {
+  display: block;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  color: #75453f;
+  margin-bottom: 10px;
+}
+
+.competences-intro h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 2.8rem;
+  color: #61372f;
+  margin: 0;
+}
+
+/* Barre des boutons de filtre */
+.filtres-competences {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 45px;
+}
+
+.btn-filtre {
+  padding: 10px 24px;
+  border-radius: 50px;
+  border: 1px solid rgba(117, 69, 63, 0.15);
+  background: rgba(255, 250, 247, 0.65);
+  color: #61372f;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-filtre:hover {
+  background: rgba(255, 250, 247, 0.95);
+  transform: translateY(-2px);
+}
+
+.btn-filtre.actif {
+  background: #75453f;
+  color: #ffffff;
+  border-color: #75453f;
+  box-shadow: 0 6px 16px rgba(117, 69, 63, 0.25);
+}
+
+/* Grille 3 colonnes des compétences */
+.grille-competences {
+  width: 100%;
+  max-width: 1050px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+/* Carte individuelle */
+.carte-competence {
+  background: rgba(255, 250, 247, 0.72);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 22px;
+  padding: 28px;
+  box-shadow: 0 10px 25px rgba(97, 55, 47, 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.carte-competence:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 32px rgba(97, 55, 47, 0.12);
+}
+
+.carte-competence h3 {
+  font-family: "DM Sans", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #61372f;
+  margin: 0 0 8px 0;
+}
+
+.carte-competence p {
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.95rem;
+  color: #75453f;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Petit carré pastel derrière l'icône */
+.icone-competence {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  margin-bottom: 18px;
+}
+
+.badge-rose {
+  background: #f5c6bc;
+  color: #9e473b;
+}
+
+.badge-jaune {
+  background: #f7d99c;
+  color: #8c6218;
+}
+
+.badge-bleu {
+  background: #c5e8f7;
+  color: #2c6e8a;
+}
+
+.badge-vert {
+  background: #cbe5b8;
+  color: #3d6b29;
+}
+
+.badge-gris {
+  background: #dcd6d9;
+  color: #4f464b;
+}
+
+.badge-violet {
+  background: #dfc7eb;
+  color: #73428c;
+}
+
+/* Adaptation mobile et tablette */
+@media (max-width: 900px) {
+  .grille-competences {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .grille-competences {
+    grid-template-columns: 1fr;
+  }
+}
+/* Carte cliquable */
+.carte-competence {
+  cursor: pointer;
+}
+
+/* Bordure légèrement accentuée quand la carte est ouverte */
+.carte-competence.ouverte {
+  border-color: rgba(117, 69, 63, 0.35);
+  background: rgba(255, 250, 247, 0.92);
+}
+
+/* Liste des détails affichée au clic */
+.liste-details-competence {
+  margin-top: 16px;
+  padding-top: 14px;
+  padding-left: 18px;
+  border-top: 1px solid rgba(117, 69, 63, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.liste-details-competence li {
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.88rem;
+  color: #61372f;
+  line-height: 1.45;
+}
